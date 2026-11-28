@@ -1,0 +1,7 @@
+{
+  "name": "vault-kit",
+  "version": "0.1.0",
+  "description": "Rebuilds a Claude Code + Obsidian vault setup: interview, CV, LinkedIn, site and weekly job scan",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

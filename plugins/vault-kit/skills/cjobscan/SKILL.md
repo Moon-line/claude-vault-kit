@@ -1,11 +1,11 @@
 ---
 name: cjobscan
-description: Weekly job scan for one or more people — scrape job boards (LinkedIn guest, Indeed, Glassdoor, Google Jobs, Bayt, ZipRecruiter, Naukri via JobSpy) plus chosen employers' career portals; drop stale, closed and off-domain jobs; score fit and step-up against each person's profile; email the top 10 and update a private results page with feedback buttons. Use whenever the user writes "/cJobScan", optionally followed by a person key, "all" (default) or "setup". Always use it on that command.
+description: Weekly job scan for one or more people — scrape job boards (LinkedIn guest, Indeed, Glassdoor, Google Jobs, Bayt, ZipRecruiter, Naukri via JobSpy) plus chosen employers' career portals; drop stale, closed and off-domain jobs; score fit and step-up against each person's profile; email the top 10 and update a private results page with feedback buttons. Use whenever the user writes "/cJobScan", optionally followed by a person key, "all" (default), "setup" or "feedback". Always use it on that command.
 ---
 
 # cjobscan
 
-One command, one weekly list per person. `/cJobScan setup` builds the scan from an interview; `/cJobScan [person|all]` runs it.
+One command, one weekly list per person. `/cJobScan setup` builds the scan from an interview; `/cJobScan [person|all]` runs it; `/cJobScan feedback` records page votes only.
 
 ## Paths
 Read `~/.claude/vault-kit.json` first: `vault_root`, `work_root`, `python`, `timezone`, `email`. Missing: tell the user to run `/kit-setup` and stop.
@@ -114,7 +114,7 @@ Above "<current title, level>". ▲ = <one level up>. ▲▲ = <two up>. = same 
 
 9. **Report.** One line per person: `<Name>: <n> matches, <new> new, top: <title> · <org>`. Then failed sources, if any. Spot-check: a plainly off-domain job in the top 5 → say so and offer an exclude.
 
-## Feedback round (day after the scan, nudged by the hook)
+## Feedback round (`/cJobScan feedback`, day after the scan, nudged by the hook)
 Run step 2 alone for every person, then one line: `<Name>: <a> applied, <d> hidden, <u> liked`.
 
 ## When something breaks

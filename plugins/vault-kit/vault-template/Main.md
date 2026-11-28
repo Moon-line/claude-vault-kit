@@ -35,6 +35,7 @@ Literal paths given so no link needs resolving by guess.
 - [[Assistant-Preferences]] — `00-System/Assistant-Preferences.md` — how to talk to {{NICKNAME}}
 - [[Chat-Log]] — `00-System/Chat-Log.md` — session history
 - [[Interview-State]] — `00-System/Interview-State.md` — where the `/cInterview` rounds stand
+- [[Install-State]] — `00-System/Install-State.md` — where `/kit-setup` stands, steps and rollback
 
 ## Content Map
 Each note sits in the folder its category names. Notes created by the interview are added here with their literal path.

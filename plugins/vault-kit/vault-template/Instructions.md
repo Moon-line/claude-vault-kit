@@ -77,6 +77,7 @@ Not read at startup. Read the moment a task touches the domain, silently.
 | where a fact came from | `04-Resources/Import-Log.md` |
 | what happened in past sessions | `00-System/Chat-Log.md` |
 | an interview in progress | `00-System/Interview-State.md` |
+| kit setup, resume, rollback | `00-System/Install-State.md` |
 
 Every area or project note the interview creates adds its own row here (topic → literal path).
 
