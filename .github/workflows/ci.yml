@@ -79,6 +79,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 plugins/vault-kit/scripts/check_manifests.py
+      - name: marketplace.json matches manifests/plugins.json
+        run: python3 plugins/vault-kit/scripts/build_marketplace.py --check
 
   plugin:
     name: plugin validate and hook tests

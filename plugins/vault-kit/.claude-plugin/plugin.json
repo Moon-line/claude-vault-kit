@@ -2,6 +2,10 @@
   "name": "vault-kit",
   "version": "0.1.0",
   "description": "Rebuilds a Claude Code + Obsidian vault setup: interview, CV, LinkedIn, site and weekly job scan",
-  "types": "./types/index.d.ts",
-  "license": "MIT"
+  "author": { "name": "Moon-line" },
+  "homepage": "https://github.com/Moon-line/claude-vault-kit",
+  "repository": "https://github.com/Moon-line/claude-vault-kit",
+  "license": "MIT",
+  "keywords": ["obsidian", "vault", "cv", "linkedin", "job-search", "setup"],
+  "types": "./types/index.d.ts"
 }

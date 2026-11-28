@@ -1,0 +1,141 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-vault-kit",
+  "description": "Portable Claude Code setup: Obsidian vault on Google Drive, interview-built profile, CV, LinkedIn, personal site and weekly job scan, plus the pinned plugins it relies on.",
+  "owner": {
+    "name": "Moon-line"
+  },
+  "plugins": [
+    {
+      "name": "vault-kit",
+      "description": "Rebuilds a Claude Code + Obsidian vault setup: interview, CV, LinkedIn, site and weekly job scan",
+      "source": "./plugins/vault-kit",
+      "category": "productivity",
+      "homepage": "https://github.com/Moon-line/claude-vault-kit"
+    },
+    {
+      "name": "superpowers",
+      "description": "Brainstorming, plans, TDD, debugging, code review.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "category": "development",
+      "homepage": "https://github.com/obra/superpowers"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "description": "Design data for the site build.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+        "sha": "11ca2b3bdd555649f278ee348c32a9302b24dcf1"
+      },
+      "category": "design",
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "diagram-design",
+      "description": "Editorial diagrams.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cathrynlavery/diagram-design.git",
+        "sha": "795eec47fd376e5dda0b9e056a49520060cd2f13"
+      },
+      "category": "design",
+      "homepage": "https://github.com/cathrynlavery/diagram-design"
+    },
+    {
+      "name": "animate",
+      "description": "Short code-made animations.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cth9191/animate.git",
+        "path": "plugins/animate",
+        "ref": "main",
+        "sha": "7e5eb56feb2dd573f890e1b7b34748af43d58263"
+      },
+      "category": "design",
+      "homepage": "https://github.com/cth9191/animate/tree/7e5eb56feb2dd573f890e1b7b34748af43d58263/plugins/animate"
+    },
+    {
+      "name": "desktop-commander",
+      "description": "File tools for Desktop chat and Cowork (gated vault load).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP.git",
+        "path": "plugins/claude",
+        "ref": "main",
+        "sha": "75048278f4866f0d8bde26f6f9aa3b8d39dca870"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/wonderwhy-er/DesktopCommanderMCP/tree/75048278f4866f0d8bde26f6f9aa3b8d39dca870/plugins/claude"
+    },
+    {
+      "name": "pdf-viewer",
+      "description": "View and annotate CV PDFs.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "pdf-viewer",
+        "ref": "main",
+        "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins/tree/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/pdf-viewer"
+    },
+    {
+      "name": "data",
+      "description": "Analysis, charts, dashboards.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "data",
+        "ref": "main",
+        "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins/tree/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/data"
+    },
+    {
+      "name": "productivity",
+      "description": "Task and calendar helpers.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "productivity",
+        "ref": "main",
+        "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins/tree/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/productivity"
+    },
+    {
+      "name": "obsidian",
+      "description": "Obsidian markdown, bases, canvas, CLI skills for vault notes.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kepano/obsidian-skills.git",
+        "path": "plugins/obsidian",
+        "ref": "main",
+        "sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/kepano/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian"
+    },
+    {
+      "name": "motionsites-web-builder",
+      "description": "Video-led site heroes; fetched from its own repo, vendor media not redistributed; offered at the site sitting.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Motionsites-AI/claude-skill.git",
+        "path": "plugins/motionsites-web-builder",
+        "ref": "main",
+        "sha": "faa30d512e3973e58675c72101a7ef42ed37ae83"
+      },
+      "category": "design",
+      "homepage": "https://github.com/Motionsites-AI/claude-skill/tree/faa30d512e3973e58675c72101a7ef42ed37ae83/plugins/motionsites-web-builder"
+    }
+  ]
+}
