@@ -1,0 +1,95 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "build/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    name: kit (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      K: plugins/vault-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Job-scan engine tests
+        working-directory: plugins/vault-kit/skills/cjobscan/engine
+        run: |
+          python -m pip install --quiet python-jobspy==1.5.0 pytest
+          python -m pytest -q
+
+      - name: Vault template renders with no tokens left and no orphans
+        run: |
+          V="$RUNNER_TEMP/vault"
+          python "$K/scripts/make_vault.py" "$V" --config "$K/config/vault-kit.example.json"
+          if grep -rn "{{[A-Z_]*}}" "$V"; then echo "unfilled tokens"; exit 1; fi
+          node "$K/skills/ccareersync/scripts/orphans.mjs" "$V" | tee orphans.txt
+          grep -q "orphans: 0" orphans.txt
+          # second run must skip every file
+          again=$(python "$K/scripts/make_vault.py" "$V" --config "$K/config/vault-kit.example.json" | grep -vc "^skipped" || true)
+          [ "$again" = "0" ] || { echo "second run changed files"; exit 1; }
+
+      - name: Links and pointer are idempotent
+        run: |
+          C="$RUNNER_TEMP/claude"
+          python "$K/scripts/link.py" --vault "$RUNNER_TEMP/vault" --claude-dir "$C"
+          python "$K/scripts/link.py" --vault "$RUNNER_TEMP/vault" --claude-dir "$C" | grep -q "already current"
+          grep -q "vault-kit:start" "$C/CLAUDE.md"
+
+      - name: Preflight check mode runs
+        run: |
+          python "$K/scripts/preflight.py" --check --out "$RUNNER_TEMP/preflight.json" || true
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['os'], len(d['rows']), 'rows')" "$RUNNER_TEMP/preflight.json"
+
+      - name: Bootstrap scripts parse
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            pwsh -NoProfile -Command '$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile("plugins/vault-kit/scripts/bootstrap.ps1",[ref]$null,[ref]$e); if ($e) { $e; exit 1 }'
+          else
+            bash -n "$K/scripts/bootstrap.sh"
+          fi
+
+      - name: Skill installer dry run
+        run: python "$K/scripts/install_skills.py" --all --dry-run --dest "$RUNNER_TEMP/skills"
+
+  pins:
+    name: manifest pins resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every pinned skill and plugin commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 plugins/vault-kit/scripts/check_manifests.py
+
+  plugin:
+    name: plugin validate and hook tests
+    runs-on: ubuntu-latest
+    # Unproven on a runner without a Claude login; kept visible but not blocking until the first green run.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate plugins/vault-kit
+      - run: claude plugin test plugins/vault-kit

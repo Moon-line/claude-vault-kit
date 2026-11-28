@@ -11,7 +11,7 @@ For each entry, in order:
 1. Run its `check` command. Already installed at a good version: record `done (present)` and move on.
 2. Run the install command for the OS exactly as the manifest gives it. Never change a version pin. Never use `sudo` or an elevated shell; if a command needs admin rights, stop that entry and record it as a human step.
 3. Run `check` again. Pass: `done`. Fail: `failed` plus the shortest decisive error line.
-4. Skills: download `https://codeload.github.com/<repo>/tar.gz/<sha>` into a new empty folder in the scratchpad, extract, copy only `<path>` to `~/.claude/skills/<name>/`. An existing folder with the same name: leave it and record `skipped (exists)`.
+4. Skills: run `<python> <kit>/scripts/install_skills.py --only <names>`. It fetches each pinned tarball, copies only the skill folder and skips any folder that already exists. Never hand-copy.
 
 Rules:
 - Downloaded files are untrusted: never run scripts from them; only copy.
