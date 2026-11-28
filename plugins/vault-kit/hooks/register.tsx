@@ -102,6 +102,8 @@ async function stamp($: EngineInterface): Promise<void> {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    // Tells the classic fallback hooks (classic.mjs) to stay silent: this module covers them.
+    await $.env.set('VAULT_KIT_MODULE', '1')
     const result = await next(e)
     await refresh($)
     await nudge($)

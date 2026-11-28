@@ -67,6 +67,9 @@ jobs:
             bash -n "$K/scripts/bootstrap.sh"
           fi
 
+      - name: Classic hook fallback tests
+        run: node --test plugins/vault-kit/tests/classic.node-test.mjs
+
       - name: Skill installer dry run
         run: python "$K/scripts/install_skills.py" --all --dry-run --dest "$RUNNER_TEMP/skills"
 
