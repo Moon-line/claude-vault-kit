@@ -67,6 +67,9 @@ jobs:
             bash -n "$K/scripts/bootstrap.sh"
           fi
 
+      - name: Classic hook fallback tests
+        run: node --test plugins/vault-kit/tests/classic.node-test.mjs
+
       - name: Skill installer dry run
         run: python "$K/scripts/install_skills.py" --all --dry-run --dest "$RUNNER_TEMP/skills"
 
@@ -85,8 +88,6 @@ jobs:
   plugin:
     name: plugin validate and hook tests
     runs-on: ubuntu-latest
-    # Unproven on a runner without a Claude login; kept visible but not blocking until the first green run.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -94,4 +95,10 @@ jobs:
           node-version: "20"
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate plugins/vault-kit
-      - run: claude plugin test plugins/vault-kit
+      - name: Hook module tests (only where this build has function-hook modules)
+        run: |
+          if claude plugin --help 2>&1 | grep -qE '^[[:space:]]+test([[:space:]]|$)'; then
+            claude plugin test plugins/vault-kit
+          else
+            echo "::notice::claude plugin test not in this build (function-hook modules off); classic fallback is tested in the kit job"
+          fi
