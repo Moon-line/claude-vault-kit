@@ -1,0 +1,210 @@
+<title>Job Scan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow column of job cards, person switch on top, sections Fresh / Applied / Dropped */
+:root {
+  --bg: #f6f6f8; --surface: #ffffff; --fg: #1d1f24; --muted: #5d6270; --line: #e2e3e8;
+  --accent: #8a1538; --accent-soft: #f6e8ed; --good: #1f7a4d; --warn: #9a6200;
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15161a; --surface: #1f2026; --fg: #ecedf1; --muted: #a2a6b3; --line: #33353d;
+  --accent: #e0708f; --accent-soft: #3a1f29; --good: #5fc38f; --warn: #e2b04a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15161a; --surface: #1f2026; --fg: #ecedf1; --muted: #a2a6b3; --line: #33353d;
+  --accent: #e0708f; --accent-soft: #3a1f29; --good: #5fc38f; --warn: #e2b04a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.45 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+h1 { font: 800 1.6rem/1.1 var(--display); margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+.switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.switch button { border: 0; background: none; color: var(--muted); font: 600 .95rem var(--body); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.summary b { color: var(--fg); }
+h2 { font: 700 .8rem var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 8px 0 0; }
+.list { display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.top { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+.title { font: 700 1.05rem/1.3 var(--display); margin: 0; overflow-wrap: anywhere; }
+.org { color: var(--muted); font-size: .92rem; }
+.score { display: flex; gap: 6px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.chip { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.fit { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.new { color: var(--good); border-color: var(--good); }
+.chip.warn { color: var(--warn); border-color: var(--warn); }
+.why { font-size: .92rem; margin: 0; }
+.why span { color: var(--muted); }
+.flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions a, .actions button { font: 600 .88rem var(--body); border-radius: 6px; padding: 6px 12px; cursor: pointer; text-decoration: none; }
+.apply { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.ghost { background: none; color: var(--fg); border: 1px solid var(--line); }
+.ghost:hover, .apply:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.reason { display: flex; gap: 6px; flex: 1 1 220px; }
+.reason input { flex: 1; min-width: 0; font: inherit; font-size: .88rem; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.empty { color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 10px; }
+details summary { cursor: pointer; color: var(--muted); }
+.note { color: var(--muted); font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity .2s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Job Scan</h1>
+      <p class="sub" id="runline">Loading this week's scan…</p>
+    </div>
+    <div class="switch" role="group" aria-label="Person">
+    </div>
+  </header>
+  <div class="summary" id="summary"></div>
+  <h2>Fresh matches</h2>
+  <div class="list" id="fresh"><div class="empty">The ranked list appears here after each Friday run.</div></div>
+  <h2>Applied</h2>
+  <div class="list" id="applied"><div class="empty">Jobs you mark ✓ Applied move here.</div></div>
+  <details id="dropped-box"><summary>Dropped this week</summary><p class="note" id="dropped"></p></details>
+  <p class="note" id="dbnote">Fit 0–10 · Step ▲ one level up, ▲▲ two · posted within 45 days · links checked on the run date.</p>
+</div>
+
+<script>
+const state = { person: null, people: [], data: {}, votes: {}, db: null };
+try { state.person = localStorage.getItem("person"); } catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+async function loadData(person) {
+  if (state.data[person]) return state.data[person];
+  try {
+    const r = await fetch(`jobs-${person}.json`, { cache: "no-store" });
+    state.data[person] = r.ok ? await r.json() : null;
+  } catch (e) { state.data[person] = null; }
+  return state.data[person];
+}
+
+function vote(person, id) { return state.votes[`${person}-${id}`]; }
+
+async function saveVote(person, job, kind, reason) {
+  const key = `${person}-${job.id}`;
+  state.votes[key] = { vote: kind };
+  render();
+  if (!state.db) return;
+  try {
+    await state.db.doc(`feedback/${key}`).set({ person, job_id: job.id, title: job.title, org: job.org,
+      vote: kind, reason: reason || null, created: new Date().toISOString() });
+  } catch (e) { $("dbnote").textContent = "Could not save that click. Try again in a moment."; }
+}
+
+function card(job, person, inApplied) {
+  const c = el("article", "card");
+  const top = el("div", "top");
+  const head = el("div");
+  head.append(el("h3", "title", job.title), el("div", "org", job.org));
+  const score = el("div", "score");
+  score.append(el("span", "chip fit", `Fit ${job.fit}`), el("span", "chip", job.step));
+  top.append(head, score);
+  c.append(top);
+
+  const why = el("p", "why");
+  why.append(el("span", null, "Why: "), document.createTextNode(job.reason + " "),
+             el("span", null, "· Gap: "), document.createTextNode(job.gap));
+  c.append(why);
+
+  const flags = el("div", "flags");
+  flags.append(el("span", job.age_badge === "NEW" ? "chip new" : "chip", job.age_badge));
+  if (job.repost_count >= 3) flags.append(el("span", "chip warn", `⚠ reposted ${job.repost_count}×`));
+  if (job.jd_missing) flags.append(el("span", "chip warn", "JD not read"));
+  if (job.internal) flags.append(el("span", "chip", "Your employer: internal route may apply"));
+  if (job.watchlist) flags.append(el("span", "chip", "Watchlist"));
+  if (job.salary_text) flags.append(el("span", "chip", job.salary_text));
+  c.append(flags);
+
+  const actions = el("div", "actions");
+  const a = el("a", "apply", "Apply"); a.href = job.url; a.target = "_blank"; a.rel = "noopener";
+  actions.append(a);
+  if (!inApplied) {
+    const up = el("button", "ghost", "👍 Good fit");
+    up.onclick = () => saveVote(person, job, "up");
+    const down = el("button", "ghost", "👎 Wrong field");
+    const done = el("button", "ghost", "✓ Applied");
+    done.onclick = () => saveVote(person, job, "applied");
+    down.onclick = () => {
+      const box = el("form", "reason");
+      const inp = el("input"); inp.id = `why-${job.id}`; inp.placeholder = "What's wrong? (optional)"; inp.maxLength = 120;
+      const ok = el("button", "ghost", "Hide"); ok.type = "submit";
+      box.append(inp, ok);
+      box.onsubmit = (ev) => { ev.preventDefault(); saveVote(person, job, "down", inp.value.trim()); };
+      down.replaceWith(box); inp.focus();
+    };
+    actions.append(up, down, done);
+  }
+  c.append(actions);
+  return c;
+}
+
+async function render() {
+  const person = state.person;
+  for (const b of document.querySelectorAll(".switch button")) b.setAttribute("aria-pressed", String(b.dataset.person === person));
+  const d = await loadData(person);
+  if (person !== state.person) return;
+  const fresh = $("fresh"), applied = $("applied");
+  if (!d) {
+    $("runline").textContent = "No scan published yet for this person.";
+    fresh.replaceChildren(el("div", "empty", "Run /cJobScan to fill this page."));
+    applied.replaceChildren(el("div", "empty", "Jobs you mark ✓ Applied move here."));
+    $("summary").replaceChildren(); return;
+  }
+  const run = new Date(d.run_date + "T12:00:00");
+  $("runline").textContent = `Scan of ${run.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}`;
+  const visible = d.fresh.filter((j) => { const v = vote(person, j.id)?.vote; return !v || v === "up"; });
+  const newlyApplied = d.fresh.filter((j) => vote(person, j.id)?.vote === "applied");
+  const appliedAll = [...newlyApplied, ...d.applied];
+  const newCount = visible.filter((j) => j.age_badge === "NEW").length;
+
+  const s = $("summary");
+  s.replaceChildren();
+  const stat = (n, label) => { const p = el("span"); p.append(el("b", null, String(n)), document.createTextNode(" " + label)); return p; };
+  s.append(stat(visible.length, "matches"), stat(newCount, "new this week"), stat(appliedAll.length, "applied"));
+  if (d.failed_sources.length) s.append(el("span", null, "Failed sources: " + d.failed_sources.join(", ")));
+
+  fresh.replaceChildren(...(visible.length ? visible.map((j) => card(j, person, false))
+    : [el("div", "empty", "No new matches this week.")]));
+  applied.replaceChildren(...(appliedAll.length ? appliedAll.map((j) => card(j, person, true))
+    : [el("div", "empty", "Jobs you mark ✓ Applied move here.")]));
+  const dr = d.dropped_this_week;
+  $("dropped").textContent = `${dr.closed} closed or filled · ${dr.aged} older than 45 days · ${dr.out_of_area} outside your search area.`;
+}
+
+(async () => {
+  try { const r = await fetch("people.json", { cache: "no-store" }); state.people = r.ok ? await r.json() : []; }
+  catch (e) { state.people = []; }
+  if (!state.people.some((p) => p.key === state.person)) state.person = state.people[0]?.key || null;
+  const sw = document.querySelector(".switch");
+  if (state.people.length < 2) sw.hidden = true;
+  for (const p of state.people) {
+    const b = el("button", null, p.name || p.key); b.dataset.person = p.key;
+    b.onclick = () => { state.person = p.key; try { localStorage.setItem("person", p.key); } catch (e) {} render(); };
+    sw.append(b);
+  }
+  if (state.person) render(); else $("runline").textContent = "No scan published yet. Run /cJobScan.";
+})();
+
+(async () => {
+  const db = await window.claude?.use?.("db");
+  if (!db) { $("dbnote").textContent += " Sign in to save 👎 and ✓ clicks."; return; }
+  state.db = db;
+  db.collection("feedback").onSnapshot((snap) => {
+    const v = {};
+    for (const doc of snap.docs) { const x = doc.data(); if (x) v[`${x.person}-${x.job_id}`] = x; }
+    state.votes = v; render();
+  }, () => { $("dbnote").textContent += " Saved clicks could not load."; });
+})();
+</script>

@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- ATS-safe CV source. Single column, real text, standard headings. Fill from confirmed facts only.
+     {{CONTACT}} is replaced at build: empty in the public copy, "email | phone | " in the apply copy. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{FULL_NAME}} CV</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.4 Calibri, "Segoe UI", Arial, sans-serif; color: #111; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 2pt; }
+.headline { font-size: 11.5pt; margin: 0 0 4pt; }
+.contact { font-size: 9.5pt; color: #333; margin: 0 0 10pt; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid #999;
+     margin: 12pt 0 5pt; padding-bottom: 2pt; }
+h3 { font-size: 10.5pt; margin: 7pt 0 0; }
+.meta { font-size: 9.5pt; color: #333; margin: 0 0 3pt; }
+ul { margin: 2pt 0 0 14pt; padding: 0; }
+li { margin: 0 0 2pt; }
+p { margin: 0 0 4pt; }
+.role, li { break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>{{FULL_NAME}}</h1>
+<p class="headline">Target title | Field | Key tool</p>
+<p class="contact">{{CONTACT}}City, Country | linkedin.com/in/slug | example.com</p>
+
+<h2>Professional Summary</h2>
+<p>Title with N years in field. Proof point one, proof point two, proof point three. Currently role at employer. Degree; next certification (exam scheduled Month YYYY).</p>
+<p><b>Core skills:</b> exact term, exact term, exact term, exact term, exact term</p>
+
+<h2>Work Experience</h2>
+<div class="role">
+  <h3>Job Title</h3>
+  <p class="meta">Company | Department | City, Country | Mon YYYY – Present</p>
+  <ul>
+    <li>Verb + what + scope (no internal metrics unless public)</li>
+    <li>Verb + what + scope</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<p>Group: item, item, item</p>
+
+<h2>Education</h2>
+<p><b>Degree, Field</b> | Institution | City, Country | YYYY</p>
+
+<h2>Certifications</h2>
+<p>Certification name | Issuer | YYYY</p>
+
+<h2>Languages</h2>
+<p>Language (native), Language (fluent)</p>
+</body>
+</html>

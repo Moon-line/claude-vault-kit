@@ -1,0 +1,106 @@
+{
+ "jobs": [
+  {
+   "data": {
+    "slug": "5800",
+    "title": "DATA ANALYST",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-20T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Data Analyst role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5801",
+    "title": "SENIOR DATA ANALYST",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-19T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Senior Data Analyst role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5802",
+    "title": "HR BUSINESS PARTNER",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-18T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>HR Business Partner role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5803",
+    "title": "PAYROLL SPECIALIST",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-17T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Payroll Specialist role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5804",
+    "title": "PROJECT MANAGER",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-16T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Project Manager role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5805",
+    "title": "FINANCIAL ANALYST",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-15T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Financial Analyst role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5806",
+    "title": "IT SUPPORT ENGINEER",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-14T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>IT Support Engineer role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5807",
+    "title": "RECRUITER",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-13T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Recruiter role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5808",
+    "title": "LEARNING SPECIALIST",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-12T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Learning Specialist role.</p>"
+   }
+  },
+  {
+   "data": {
+    "slug": "5809",
+    "title": "PROCUREMENT OFFICER",
+    "country": "Ireland",
+    "full_location": "DUBLIN, Ireland",
+    "posted_date": "2026-10-11T08:00:00+0000",
+    "description": "<strong>Primary Purpose of the Job</strong><br><p>Procurement Officer role.</p>"
+   }
+  }
+ ],
+ "totalCount": 30,
+ "count": 10
+}

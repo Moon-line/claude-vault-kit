@@ -1,0 +1,13 @@
+{
+  "userIgnoreFilters": [
+    "06-Templates/",
+    "04-Resources/Skills/synced/",
+    "04-Resources/Skills/motionsites-web-builder/examples/",
+    "04-Resources/Skills/motionsites-web-builder/media/",
+    "04-Resources/Skills/motionsites-web-builder/references/techniques/"
+  ],
+  "attachmentFolderPath": "07-Attachments",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "01-Inbox",
+  "alwaysUpdateLinks": true
+}

@@ -1,0 +1,219 @@
+{
+ "items": [
+  {
+   "requisitionList": [
+    {
+     "Id": "A100",
+     "Title": "100000002013.Projects Lead",
+     "PostedDate": "2026-10-20",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver 100000002013.projects lead work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A101",
+     "Title": "Senior Data Analyst",
+     "PostedDate": "2026-10-19",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver senior data analyst work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A102",
+     "Title": "HR Business Partner",
+     "PostedDate": "2026-10-18",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver hr business partner work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A103",
+     "Title": "Payroll Specialist",
+     "PostedDate": "2026-10-17",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver payroll specialist work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A104",
+     "Title": "Project Manager",
+     "PostedDate": "2026-10-16",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver project manager work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A105",
+     "Title": "Financial Analyst",
+     "PostedDate": "2026-10-15",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver financial analyst work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A106",
+     "Title": "IT Support Engineer",
+     "PostedDate": "2026-10-14",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver it support engineer work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A107",
+     "Title": "Recruiter",
+     "PostedDate": "2026-10-13",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver recruiter work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A108",
+     "Title": "Learning Specialist",
+     "PostedDate": "2026-10-12",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver learning specialist work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A109",
+     "Title": "Procurement Officer",
+     "PostedDate": "2026-10-11",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver procurement officer work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A110",
+     "Title": "Operations Manager",
+     "PostedDate": "2026-10-20",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver operations manager work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A111",
+     "Title": "Marketing Executive",
+     "PostedDate": "2026-10-19",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver marketing executive work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A112",
+     "Title": "Legal Counsel",
+     "PostedDate": "2026-10-18",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver legal counsel work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A113",
+     "Title": "Facilities Coordinator",
+     "PostedDate": "2026-10-17",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver facilities coordinator work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A114",
+     "Title": "BI Developer",
+     "PostedDate": "2026-10-16",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver bi developer work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A115",
+     "Title": "Workforce Planner",
+     "PostedDate": "2026-10-15",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver workforce planner work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A116",
+     "Title": "Quality Engineer",
+     "PostedDate": "2026-10-14",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver quality engineer work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A117",
+     "Title": "Customer Service Lead",
+     "PostedDate": "2026-10-13",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver customer service lead work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A118",
+     "Title": "Accountant",
+     "PostedDate": "2026-10-12",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver accountant work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A119",
+     "Title": "Product Owner",
+     "PostedDate": "2026-10-11",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver product owner work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "A120",
+     "Title": "Security Analyst",
+     "PostedDate": "2026-10-20",
+     "PrimaryLocation": "Dublin, Ireland",
+     "PrimaryLocationCountry": "IE",
+     "ShortDescriptionStr": "Purpose: deliver security analyst work for the business.",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    }
+   ]
+  }
+ ],
+ "count": 1
+}

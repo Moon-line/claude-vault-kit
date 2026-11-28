@@ -1,0 +1,60 @@
+# Job scan sources. /cJobScan setup copies this to <workspace>/config/sources.toml and fills it from the
+# setup interview. Every value below is an example; replace it.
+
+# One entry per person scanned. Key = short lower-case id used in file names; profile at
+# <vault>/03-Projects/Job-Scanner/profiles/<key>.md
+[people.alex]
+name = "Alex"
+email = "alex@example.com"
+
+# Where the jobs must be. Case-insensitive regex matched against each job's location; jobs outside are dropped.
+# Leave location_regex out to keep every location (e.g. remote-only searches).
+[scope]
+location_regex = "dublin|cork|galway|limerick|ireland|\\bie\\b|remote"
+default_location = "Dublin, Ireland"   # used when a portal lists no location
+
+# Job boards via JobSpy (guest mode, never logged in).
+# sites: any of linkedin, indeed, glassdoor, google, bayt, zip_recruiter, naukri
+[jobspy]
+sites = ["linkedin", "indeed"]
+country_indeed = "ireland"
+location = "Dublin, Ireland"
+hours_old = 1080          # 45 days
+results_per_term = 50
+
+[jobspy.terms]
+alex = ["data analyst", "business intelligence analyst", "analytics engineer"]
+
+# Employer career portals. Pick the adapter that matches the portal's platform:
+#   jibe            iCIMS / Jibe portal with /api/jobs           url
+#   successfactors  SAP SuccessFactors career site (/search/)    url
+#   oracle_hcm      Oracle Recruiting Cloud                      host, site (e.g. CX_1)
+#   avature         Avature site (.../SearchJobs)                url
+#   jobvite_cards   card list page                               url
+#   html_list       any plain careers page                       url, link_pattern, title_regex
+# internal = true marks the user's own employer: jobs get an "internal route may apply" flag.
+# New platform: write an adapter in engine/jobscan/adapters/ with a saved-page fixture test.
+
+# [[portal]]
+# org = "Example Corp"
+# adapter = "successfactors"
+# url = "https://careers.example.com"
+
+# [[portal]]
+# org = "Example University"
+# adapter = "html_list"
+# url = "https://www.example.edu/careers"
+# link_pattern = "/careers/"
+# title_regex = 'View Details about (.+?)\s*,'
+
+# Employers that get a small rank boost, per person.
+[watchlist]
+alex = ["Example Corp", "Example University"]
+
+# Name fragment (lower case) -> parent org, so one job posted by parent and child counts once.
+[aliases]
+# "example subsidiary" = "Example Corp"
+
+# Private results page (claude.ai artifact URL). /cJobScan setup fills this after the first publish.
+[page]
+url = ""

@@ -1,0 +1,18 @@
+{
+  "_comment": "Written by /kit-setup to ~/.claude/vault-kit.json. Per-user values the kit skills read at run time. Forward slashes work on Windows too.",
+  "os": "windows",
+  "python": "py",
+  "vault_root": "C:/GoogleDrive/Vault",
+  "work_root": "C:/Users/alex/ClaudeWork",
+  "full_name": "Alex Example",
+  "nickname": "Alex",
+  "email": "alex@example.com",
+  "language": "English",
+  "timezone": "Europe/Dublin",
+  "employer": "Example Corp",
+  "plan_tier": "pro",
+  "linkedin_slug": "alex-example",
+  "site": { "repo": "alexexample/alexexample.github.io", "dir": "C:/Users/alex/ClaudeWork/career/site", "domain": "" },
+  "career": { "confidential_search": true, "private_topics": ["relocation", "family", "health", "job search"], "spelling": "UK", "nda_exceptions": [] },
+  "jobscan_day": "fri"
+}
