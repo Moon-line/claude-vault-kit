@@ -41,7 +41,7 @@ One prose owner per session; [[Assistant-Preferences]] says which is on.
 ## Research & Web
 | Skill | Does | Trigger |
 |---|---|---|
-| [[04-Resources/Skills/last30days/SKILL\|last30days]] | What people said about a topic in the last 30 days | `/last30days` |
+| last30days (kit) | What people said about a topic in the last 30 days, web search only, no API keys | `/last30days` |
 | [[04-Resources/Skills/agent-browser/SKILL\|agent-browser]] | Browser automation CLI | On demand |
 
 ## Web & UI Design
@@ -51,7 +51,7 @@ Several fire on page builds. Name the one you want when it matters.
 |---|---|---|
 | [[04-Resources/Skills/design-taste-frontend/SKILL\|design-taste-frontend]] | Anti-slop art direction for sites and app screens | Auto on page build |
 | [[04-Resources/Skills/web-design-engineer/SKILL\|web-design-engineer]] | HTML/CSS/React pages, dashboards, decks, prototypes | Auto on visual front-end work |
-| [[04-Resources/Skills/motionsites-web-builder/SKILL\|motionsites-web-builder]] | Video-led heroes and landing pages (fetched from source; vendor media not redistributed) | Manual, `/motionsites-web-builder` |
+| motionsites-web-builder (plugin, optional) | Video-led heroes and landing pages; fetched from its own repo, vendor media not redistributed | `/motionsites-web-builder` |
 | ui-ux-pro-max (plugin) | Styles, palettes, fonts, UX rules | `ui-ux-pro-max:*` |
 
 ## Productivity
@@ -68,12 +68,15 @@ Several fire on page builds. Name the one you want when it matters.
 ## Plugins
 | Plugin | Gives |
 |---|---|
-| vault-kit | the four kit skills above, setup command, hooks, status line |
+| vault-kit | kit skills (cCareerSync, cInterview, cJobScan, cCalendarUpdate, last30days), setup command, hooks, status line |
 | superpowers | brainstorming, planning, TDD, debugging, code review |
 | ui-ux-pro-max | design data and sub-skills |
 | diagram-design | editorial diagrams |
 | animate | short code-made animations |
-| knowledge-work-plugins | desktop-commander, pdf-viewer, data, productivity |
+| desktop-commander | file tools for Desktop chat and Cowork |
+| pdf-viewer · data · productivity | from Anthropic's knowledge-work-plugins |
+| obsidian | Obsidian markdown, bases, canvas and CLI skills |
+| motionsites-web-builder | optional, offered at the site sitting |
 | microsoft-learn (MCP) | official Microsoft docs search |
 
 ## Related

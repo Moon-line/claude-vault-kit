@@ -1,0 +1,26 @@
+{
+  "_comment": "Third-party skills installed to ~/.claude/skills/<name> from a pinned commit (tarball of repo@sha, folder `path`). Kit skills ship inside the plugin and are not listed. Checked by scripts/check_manifests.py. Update = bump sha after reading the diff.",
+  "checked": "2026-11-27",
+  "skills": [
+    {"name": "stop-slop", "group": "register", "repo": "hardikpandya/stop-slop", "sha": "8da1f030185bdfe8471220585162991eaeb970e9", "path": ".", "license": "MIT", "default": true},
+    {"name": "caveman", "group": "register", "repo": "JuliusBrussee/caveman", "sha": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab", "path": "plugins/caveman/skills/caveman", "license": "Apache-2.0", "default": true, "note": "Turned on only if the user picks short replies in interview round 1"},
+    {"name": "humanizer", "group": "register", "repo": "blader/humanizer", "sha": "a32f24407364c74c812b43c15926d638bee1e072", "path": ".", "license": "MIT", "default": true, "note": "Manual only (overlaps stop-slop)"},
+    {"name": "i-have-adhd", "group": "register", "repo": "ayghri/i-have-adhd", "sha": "f3e783bae5f4820416492091b3abeb670616c23a", "path": "skills/i-have-adhd", "license": "MIT", "default": false, "note": "Optional; offered in the interview"},
+    {"name": "resume-ats-optimizer", "group": "career", "repo": "Paramchoudhary/ResumeSkills", "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d", "path": "skills/resume-ats-optimizer", "license": "MIT", "default": true},
+    {"name": "resume-bullet-writer", "group": "career", "repo": "Paramchoudhary/ResumeSkills", "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d", "path": "skills/resume-bullet-writer", "license": "MIT", "default": true},
+    {"name": "linkedin-profile-optimizer", "group": "career", "repo": "Paramchoudhary/ResumeSkills", "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d", "path": "skills/linkedin-profile-optimizer", "license": "MIT", "default": true},
+    {"name": "career-changer-translator", "group": "career", "repo": "Paramchoudhary/ResumeSkills", "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d", "path": "skills/career-changer-translator", "license": "MIT", "default": true},
+    {"name": "hr-organization-effectiveness", "group": "hr", "repo": "tuanductran/hr-skills", "sha": "8b379bdc8c1c896651b9bf2e67b69a14f307fb65", "path": "skills/hr-organization-effectiveness", "license": "MIT", "default": false, "note": "Offered when the interview shows an HR or org-design role"},
+    {"name": "hr-organizational-design", "group": "hr", "repo": "tuanductran/hr-skills", "sha": "8b379bdc8c1c896651b9bf2e67b69a14f307fb65", "path": "skills/hr-organizational-design", "license": "MIT", "default": false, "note": "Offered when the interview shows an HR or org-design role"},
+    {"name": "agent-browser", "group": "web", "repo": "vercel-labs/agent-browser", "sha": "3f43a2affd9944298104b7bb39d5f241aef85e91", "path": "skills/agent-browser", "license": "Apache-2.0", "default": true, "requires": ["agent-browser"]},
+    {"name": "design-taste-frontend", "group": "design", "repo": "Leonxlnx/taste-skill", "sha": "12af471f627f866411b4bd785b19646d3672784c", "path": "skills/taste-skill", "license": "MIT", "default": true, "note": "Pinned to the tested v2 commit; upstream HEAD 952435f rewrote SKILL.md (542 to 381 lines), review before bumping"},
+    {"name": "web-design-engineer", "group": "design", "repo": "ConardLi/garden-skills", "sha": "f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a", "path": "skills/web-design-engineer", "license": "MIT", "default": true},
+    {"name": "prompt-master", "group": "productivity", "repo": "nidhinjs/prompt-master", "sha": "49b3a72469b1e7287d66387004ccfcca90e5968a", "path": ".", "license": "MIT", "default": true, "note": "Manual only"},
+    {"name": "find-skills", "group": "meta", "repo": "vercel-labs/skills", "sha": "e7fd0e9e52f029fe87729d8185cb8caf7049f678", "path": "skills/find-skills", "license": "MIT", "default": true}
+  ],
+  "kit_owned": ["ccareersync", "cjobscan", "cinterview", "ccalendarupdate", "last30days"],
+  "not_installed": {
+    "last30days (mvanhorn/last30days-skill)": "Upstream needs API keys and scripts. The kit ships a web-search-only last30days skill instead.",
+    "grill-me": "Replaced by cinterview."
+  }
+}

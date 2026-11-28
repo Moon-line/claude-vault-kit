@@ -32,7 +32,7 @@ Never install the engine into the venv: the plugin path changes on update, `PYTH
 - Profiles hold career facts only, no health, family or immigration detail beyond hard limits (e.g. "needs visa sponsorship").
 
 ## Setup (`/cJobScan setup`, also step S5 of `/kit-setup`)
-1. **Workspace.** Create `W` and subfolders. `<python> -m venv W/.venv`, then `W/.venv/... -I -m pip install python-jobspy pytest`. Copy `E/config/sources.example.toml` to `W/config/sources.toml` only if missing. Smoke test: `PYTHONPATH=E` + `-m pytest E/tests -q` must pass.
+1. **Workspace.** Create `W` and subfolders. `<python> -m venv W/.venv`, then `W/.venv/... -I -m pip install python-jobspy==1.5.0 pytest`. Copy `E/config/sources.example.toml` to `W/config/sources.toml` only if missing. Smoke test: `PYTHONPATH=E` + `-m pytest E/tests -q` must pass.
 2. **Interview.** Run through `cinterview` (topic `jobscan`, one round per person). Prefill recommended answers from `About-Me.md`, `About-Me-Detail.md` and the CV; ask only what the vault cannot answer. Cover:
    - **Roles:** in-scope job families, excluded families, 8–15 search terms recruiters use
    - **Places:** cities, countries, remote yes/no. Build `location_regex` and `country_indeed` from it
@@ -120,5 +120,5 @@ Run step 2 alone for every person, then one line: `<Name>: <a> applied, <d> hidd
 ## When something breaks
 - Source failed → listed in the email; check the portal by hand. Layout change = adapter fix plus a fresh fixture.
 - JobSpy LinkedIn 429 → normal under load; other boards still count. Don't retry in a loop.
-- Missing packages → `W/.venv/... -I -m pip install python-jobspy pytest`.
+- Missing packages → `W/.venv/... -I -m pip install python-jobspy==1.5.0 pytest`.
 - Zero candidates in area → check `location_regex` against `runs/D/candidates.json` drop counts (`out_of_area`).

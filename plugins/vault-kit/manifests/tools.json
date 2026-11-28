@@ -1,0 +1,20 @@
+{
+  "_comment": "Command-line tools and packages the preflight scripts install, per OS. Versions are exact pins; `check` must print something and exit 0 once installed.",
+  "checked": "2026-11-27",
+  "tools": [
+    {"name": "git", "check": "git --version", "windows": "winget install --id Git.Git -e --silent", "macos": "xcode-select --install"},
+    {"name": "gh", "check": "gh --version", "windows": "winget install --id GitHub.cli -e --silent", "macos": "brew install gh", "then": "gh auth login (human step)"},
+    {"name": "node", "check": "node --version", "min": "20", "windows": "winget install --id OpenJS.NodeJS.LTS -e --silent", "macos": "brew install node"},
+    {"name": "python", "check_windows": "py -3 --version", "check_macos": "python3 --version", "min": "3.12", "windows": "winget install --id Python.Python.3.13 -e --silent", "macos": "brew install python@3.13"},
+    {"name": "agent-browser", "check": "agent-browser --version", "all": "npm install -g agent-browser@0.45.0", "then": "agent-browser install"},
+    {"name": "playwright-npm", "check": "npx --no-install playwright --version", "all": "npm install -g playwright@1.65.1"},
+    {"name": "obsidian", "check_windows": "winget list --id Obsidian.Obsidian", "check_macos": "test -d /Applications/Obsidian.app", "windows": "winget install --id Obsidian.Obsidian -e --silent", "macos": "brew install --cask obsidian"},
+    {"name": "google-drive", "check_windows": "winget list --id Google.GoogleDrive", "check_macos": "test -d '/Applications/Google Drive.app'", "windows": "winget install --id Google.GoogleDrive -e --silent", "macos": "brew install --cask google-drive", "then": "sign in and pick Mirror files (human step)"}
+  ],
+  "python_packages": {
+    "_comment": "User-level installs for the CV and site scripts (never with -I at run time: it hides user site-packages). The job scan has its own venv.",
+    "packages": ["playwright==1.65.2", "openpyxl==3.1.5", "tzdata==2026.6"],
+    "then": "python -m playwright install chromium"
+  },
+  "jobscan_venv": ["python-jobspy==1.5.0", "pytest"]
+}

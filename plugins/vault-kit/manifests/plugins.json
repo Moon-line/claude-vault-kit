@@ -1,0 +1,25 @@
+{
+  "_comment": "Claude Code plugins the kit installs. Step 6 copies each entry into .claude-plugin/marketplace.json with its pinned source, so `/plugin install <name>@claude-vault-kit` always gets the tested commit. Checked by scripts/check_manifests.py.",
+  "checked": "2026-11-27",
+  "plugins": [
+    {"name": "superpowers", "source": {"source": "url", "url": "https://github.com/obra/superpowers.git", "sha": "22f0b463e7a5e579904dd6211a520321035526f7"}, "license": "MIT", "default": true, "why": "brainstorming, plans, TDD, debugging, code review"},
+    {"name": "ui-ux-pro-max", "source": {"source": "url", "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git", "sha": "11ca2b3bdd555649f278ee348c32a9302b24dcf1"}, "license": "MIT", "default": true, "why": "design data for the site build"},
+    {"name": "diagram-design", "source": {"source": "url", "url": "https://github.com/cathrynlavery/diagram-design.git", "sha": "795eec47fd376e5dda0b9e056a49520060cd2f13"}, "license": "MIT", "default": true, "why": "editorial diagrams"},
+    {"name": "animate", "source": {"source": "git-subdir", "url": "https://github.com/cth9191/animate.git", "path": "plugins/animate", "ref": "main", "sha": "7e5eb56feb2dd573f890e1b7b34748af43d58263"}, "license": "MIT", "default": true, "why": "short code-made animations"},
+    {"name": "desktop-commander", "source": {"source": "git-subdir", "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP.git", "path": "plugins/claude", "ref": "main", "sha": "75048278f4866f0d8bde26f6f9aa3b8d39dca870"}, "license": "MIT", "default": true, "why": "file tools for Desktop chat and Cowork (gated vault load)"},
+    {"name": "pdf-viewer", "source": {"source": "git-subdir", "url": "https://github.com/anthropics/knowledge-work-plugins.git", "path": "pdf-viewer", "ref": "main", "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"}, "license": "Apache-2.0", "default": true, "why": "view and annotate CV PDFs"},
+    {"name": "data", "source": {"source": "git-subdir", "url": "https://github.com/anthropics/knowledge-work-plugins.git", "path": "data", "ref": "main", "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"}, "license": "Apache-2.0", "default": true, "why": "analysis, charts, dashboards"},
+    {"name": "productivity", "source": {"source": "git-subdir", "url": "https://github.com/anthropics/knowledge-work-plugins.git", "path": "productivity", "ref": "main", "sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092"}, "license": "Apache-2.0", "default": true, "why": "task and calendar helpers"},
+    {"name": "obsidian", "source": {"source": "git-subdir", "url": "https://github.com/kepano/obsidian-skills.git", "path": "plugins/obsidian", "ref": "main", "sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"}, "license": "MIT", "default": true, "why": "Obsidian markdown, bases, canvas, CLI skills for vault notes"},
+    {"name": "motionsites-web-builder", "source": {"source": "git-subdir", "url": "https://github.com/Motionsites-AI/claude-skill.git", "path": "plugins/motionsites-web-builder", "ref": "main", "sha": "faa30d512e3973e58675c72101a7ef42ed37ae83"}, "license": "NOASSERTION", "default": false, "why": "video-led site heroes; fetched from its own repo, vendor media not redistributed; offered at the site sitting"}
+  ],
+  "mcp_servers": [
+    {"name": "microsoft-learn", "type": "http", "url": "https://learn.microsoft.com/api/mcp", "default": true, "why": "official Microsoft docs search"}
+  ],
+  "connectors": {
+    "_comment": "claude.ai connectors the user turns on by hand (human checklist): needed by kit skills.",
+    "required": ["Gmail", "Google Calendar"],
+    "optional": ["Google Drive"]
+  },
+  "dropped": {"powerbi-modeling": "Decided 2026-11-27: not part of the kit."}
+}
