@@ -112,7 +112,7 @@ def main() -> None:
     run = ROOT / "runs" / a.today.isoformat()
     run.mkdir(parents=True, exist_ok=True)
     (run / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"candidates: {len(out['jobs'])} · dropped {out['dropped']} · failed "
+    print(f"candidates: {len(out['jobs'])} | dropped {out['dropped']} | failed "
           f"{[s['source'] for s in out['sources'] if not s['ok']]} -> {run / 'candidates.json'}")
 
 
