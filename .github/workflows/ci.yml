@@ -97,7 +97,7 @@ jobs:
       - run: claude plugin validate plugins/vault-kit
       - name: Hook module tests (only where this build has function-hook modules)
         run: |
-          if claude plugin test --help >/dev/null 2>&1; then
+          if claude plugin --help 2>&1 | grep -qE '^[[:space:]]+test([[:space:]]|$)'; then
             claude plugin test plugins/vault-kit
           else
             echo "::notice::claude plugin test not in this build (function-hook modules off); classic fallback is tested in the kit job"
